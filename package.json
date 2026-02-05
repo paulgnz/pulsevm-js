@@ -1,6 +1,6 @@
 {
   "name": "@metalblockchain/pulsevm-js",
-  "version": "0.0.49",
+  "version": "0.0.50",
   "description": "TypeScript SDK for PulseVM",
   "main": "dist/index.cjs",
   "module": "dist/es/index.js",

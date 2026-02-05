@@ -350,6 +350,8 @@ export class GetBlockHeaderStateResponse extends Struct {
 export class GetInfoResponse extends Struct {
     /** Hash representing the last commit in the tagged release. */
     @Struct.field('string') declare server_version: string
+    /** Current server time to build tx expiration. */
+    @Struct.field('time_point') declare server_time: TimePoint
     /** Hash representing the ID of the chain. */
     @Struct.field('checksum256') declare chain_id: Checksum256
     /** Highest block number on the chain */
@@ -381,7 +383,7 @@ export class GetInfoResponse extends Struct {
 
     getTransactionHeader(secondsAhead = 120): TransactionHeader {
         const expiration = TimePointSec.fromMilliseconds(
-            this.head_block_time.toMilliseconds() + secondsAhead * 1000
+            this.server_time.toMilliseconds() + secondsAhead * 1000
         )
         const id = this.last_irreversible_block_id
         const prefixArray = id.array.subarray(8, 12)
