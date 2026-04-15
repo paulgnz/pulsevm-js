@@ -5,7 +5,7 @@ import { isInstanceOf } from "../utils.js"
 import { Name, NameType } from "./name.js"
 import { Blob } from "./blob.js"
 
-export type ABIDef = string | Partial<ABI.Def> | ABI | Blob
+export type ABIDef = string | Partial<ABI.Def> | ABI | Blob | Uint8Array | ArrayBuffer
 
 export class ABI implements ABISerializableObject {
     static abiName = 'abi'
@@ -45,6 +45,22 @@ export class ABI implements ABISerializableObject {
         if (isInstanceOf(value, Blob)) {
             return abiDecode({
                 data: value.array,
+                type: this,
+            })
+        }
+        // Raw binary Antelope ABI (e.g. bytes returned by pulsevm.getRawABI
+        // or nodeos /v1/chain/get_raw_abi, after base64 or hex decode).
+        // Previously fell through to `new ABI(value)` which silently
+        // constructed an empty ABI — valid bytes produced a 0-action ABI.
+        if (value instanceof Uint8Array) {
+            return abiDecode({
+                data: value,
+                type: this,
+            })
+        }
+        if (value instanceof ArrayBuffer) {
+            return abiDecode({
+                data: new Uint8Array(value),
                 type: this,
             })
         }
