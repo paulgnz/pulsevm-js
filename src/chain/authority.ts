@@ -52,7 +52,6 @@ export class Authority extends Struct {
             accounts: value.accounts ?? [],
             waits: value.waits ?? [],
         }) as Authority
-        console.log(rv)
         rv.sort()
         return rv
     }
