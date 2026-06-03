@@ -266,17 +266,19 @@ export class GetBlockResponse extends Struct {
     @Struct.field(BlockId) declare previous: BlockId
     @Struct.field('checksum256') declare transaction_mroot: Checksum256
     @Struct.field('checksum256') declare action_mroot: Checksum256
-    @Struct.field('uint32') declare schedule_version: UInt32
+    // PulseVM's get_block response omits these Antelope-only fields, so they
+    // must be optional or decoding a real block throws.
+    @Struct.field('uint32', {optional: true}) schedule_version?: UInt32
     @Struct.field(NewProducers, {optional: true}) new_producers?: NewProducers
     @Struct.field('any', {optional: true}) header_extensions?: any[]
     @Struct.field('any', {optional: true}) new_protocol_features?: any
-    @Struct.field('signature') declare producer_signature: Signature
+    @Struct.field('signature', {optional: true}) producer_signature?: Signature
     @Struct.field(GetBlockResponseTransactionReceipt, {array: true})
     declare transactions: GetBlockResponseTransactionReceipt[]
     @Struct.field('block_extension', {optional: true}) declare block_extensions: BlockExtension[]
     @Struct.field(BlockId) declare id: BlockId
     @Struct.field('uint32') declare block_num: UInt32
-    @Struct.field('uint32') declare ref_block_prefix: UInt32
+    @Struct.field('uint32', {optional: true}) ref_block_prefix?: UInt32
 }
 
 @Struct.type('get_block_response')
